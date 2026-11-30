@@ -73,6 +73,7 @@ A successful launch alone does not prove every plugin configured successfully: r
 | `lua/config/lazy.lua` | Bootstraps lazy.nvim and imports plugin specs. |
 | `lua/plugins/colors.lua` | Tokyo Night colors, transparent background, and the status line. |
 | `lua/plugins/telescope.lua` | File/buffer/help search and live grep, with a compiled FZF extension. |
+| `lua/plugins/harpoon.lua` | Project bookmarks, direct jumps, and a searchable Telescope picker. |
 | `lua/plugins/treesitter.lua` | Installs the Lua parser and enables Lua highlighting and experimental Tree-sitter indentation. |
 | `lazy-lock.json` | Records exact plugin commits for repeatable restores. |
 
@@ -91,6 +92,14 @@ The leader key is **Space**. Press the keys in sequence in normal mode:
 | `Space f g` | Search text in the current working directory. |
 | `Space f b` | Find an open buffer. |
 | `Space f h` | Search help tags. |
+| `Space a` | Bookmark the current file in Harpoon. |
+| `Ctrl-E` | Search Harpoon bookmarks with Telescope. |
+| `Space h` | Open Harpoon's native editable quick menu. |
+| `Space 1` / `Space 2` | Jump directly to bookmark slot 1 / 2. |
+
+Harpoon is your small, persistent list of frequently used files; Telescope is a searchable window into that list. Open a project from its root directory (`cd /path/to/project && nvim`), open a file, and press `Space a`. Repeat for another file, then press `Ctrl-E`. Type to filter, use `Ctrl-N`/`Ctrl-P` to move, and press Enter to open the selected file. In Telescope's default insert mode, press `Ctrl-C` to close, or Escape to enter normal mode and then Escape again to close. These are the default Telescope mappings, not additional Harpoon configuration.
+
+Harpoon uses the current working directory as its default project key, so opening Neovim in a different directory gives you a different bookmark list. `Space h` remains the native quick menu for editing/reordering the list; it is intentionally different from the Telescope picker. Ctrl-E is registered through Lazy's `keys` table so it works even before Harpoon has loaded. The integration declares Telescope as a dependency and skips empty bookmark slots. An empty list shows instructions instead of an empty picker. Telescope may hide the preview in a narrow terminal.
 
 ## Update and sync between machines
 

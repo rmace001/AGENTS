@@ -248,6 +248,9 @@ function gitclean(){
   git fetch -p origin
 }
 
+# ─── machine-local overlay (untracked here; e.g. work-only env, PATH, aliases) ─
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
 # Auto-attach to tmux 'main' session if not already inside tmux
 if [ -z "$TMUX" ] && [[ $- == *i* ]] && [[ -x $_brew/bin/tmux || -x /usr/bin/tmux ]]; then
   tmux new-session -A -s main

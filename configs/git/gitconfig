@@ -1,0 +1,11 @@
+# ~/.gitconfig — personal base. No identity here: set [user] per machine in
+# ~/.gitconfig.local (included last, so it can override anything) or per repo.
+[core]
+	excludesfile = ~/.gitignore_global
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[include]
+	path = ~/.gitconfig.local

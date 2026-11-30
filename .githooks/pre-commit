@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Blocks commits that would publish secrets or machine/employer-specific details.
+#
+#   .githooks/pre-commit         check staged files (runs automatically once
+#                                `git config core.hooksPath .githooks` is set)
+#   .githooks/pre-commit --all   check every tracked file
+#
+# Extra blocked terms come from an untracked, per-clone file so this public repo
+# never has to name them: $(git rev-parse --git-dir)/info/denylist
+# (one case-insensitive extended regex per line; blank lines and # comments ignored).
+#
+# Only file:line and the rule name are printed, never the matching text.
+# Bypass for a reviewed false positive: git commit --no-verify
+set -euo pipefail
+
+mode=staged
+[[ ${1:-} == --all ]] && mode=all
+
+git_dir=$(git rev-parse --git-dir)
+denylist=$git_dir/info/denylist
+
+# name<TAB>flags<TAB>regex   (flags: i = case-insensitive, - = none)
+IFS= read -r -d '' rules <<'EOF' || true
+github-token	-	gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}
+slack-token	-	xox[abprs]-[A-Za-z0-9-]{10,}
+aws-access-key	-	(A3T[A-Z0-9]|AKIA|ASIA)[A-Z0-9]{16}
+openai-key	-	sk-[A-Za-z0-9_-]{20,}
+private-key	-	-----BEGIN [A-Z ]*PRIVATE KEY-----
+url-credentials	-	[a-z]+://[^/:@[:space:]]+:[^/@[:space:]]+@
+secret-assignment	i	(token|secret|passw(or)?d|api[_-]?key)[A-Za-z0-9_]*[[:space:]]*[:=][[:space:]]*["']?[A-Za-z0-9+/_.-]{12,}
+home-path	-	/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+
+EOF
+if [[ -r $denylist ]]; then
+  while IFS= read -r term; do
+    [[ -z $term || $term == \#* ]] && continue
+    rules+=$'\n'"denylist"$'\t'"i"$'\t'"$term"
+  done < "$denylist"
+fi
+
+if [[ $mode == all ]]; then
+  files=$(git ls-files)
+else
+  files=$(git diff --cached --name-only --diff-filter=ACMR)
+fi
+
+found=0
+while IFS= read -r file; do
+  [[ -z $file ]] && continue
+  [[ $file == .githooks/pre-commit ]] && continue   # this file holds the patterns
+  if [[ $mode == all ]]; then content=$(cat -- "$file"); else content=$(git show ":$file"); fi
+  while IFS=$'\t' read -r name flags regex; do
+    [[ -z $name ]] && continue
+    grep_flags=(-n -I -E -o)
+    [[ $flags == *i* ]] && grep_flags+=(-i)
+    while IFS=: read -r line match; do
+      [[ -z $line ]] && continue
+      [[ $name == home-path && $match =~ ^/(home/linuxbrew|Users/Shared)$ ]] && continue   # standard system paths
+      echo "  $file:$line  [$name]"
+      found=1
+    done < <(printf '%s\n' "$content" | grep "${grep_flags[@]}" -- "$regex" | sort -u -t: -k1,1n || true)
+  done <<< "$rules"
+done <<< "$files"
+
+if (( found )); then
+  echo "pre-commit: blocked. Remove the flagged content (or move it to a ~/.*.local overlay)." >&2
+  exit 1
+fi

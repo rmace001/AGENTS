@@ -1,0 +1,27 @@
+# Personal toolset for these configs. Install with:
+#   brew bundle --file=configs/Brewfile
+# Machine-specific tools (e.g. work SDKs) belong in that machine's own Brewfile.
+
+# Shell, search, and navigation (zshrc)
+brew "fzf"
+brew "bat"        # fzf file previews
+brew "tree"       # fzf directory previews
+brew "ripgrep"    # also Telescope live grep
+brew "fd"
+brew "jq"
+
+# Languages (lazy-loaded in zshrc)
+brew "nvm"
+brew "pyenv"
+brew "pyenv-virtualenv"
+
+# Git
+brew "gh"
+brew "git-lfs"    # gitconfig declares the lfs filter
+
+# Terminal and editor
+brew "tmux"
+brew "neovim"           # 0.12+ for the nvim-treesitter main API
+brew "tree-sitter-cli"  # 0.26.1+ for nvim-treesitter parser builds
+cask "ghostty"
+cask "hammerspoon"

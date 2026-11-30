@@ -1,0 +1,33 @@
+#theme = "Everblush"
+#theme = "Lovelace"
+#theme = "Citruszest"
+#theme = "Everforest Dark Hard"
+#theme = "Desert"
+#theme = "Kolorit"
+#theme = "Horizon"
+#theme = "Afterglow"
+#theme = "Mariana"
+theme = "Material Design Colors"
+#theme = "Monokai Pro Octagon"
+#theme = "Tinacious Design Dark"
+#theme = "TokyoNight Moon"
+#theme = "Tomorrow Night Burns"
+
+
+cursor-style = "block"
+
+font-family = "Menlo"
+font-style = "Regular"
+#macos-icon = "microchip"
+
+
+#keybind = alt+digit_1=goto_tab:1
+#keybind = alt+digit_2=goto_tab:2
+#keybind = alt+digit_3=goto_tab:3
+#keybind = alt+digit_4=goto_tab:4
+#keybind = alt+digit_5=goto_tab:5
+#keybind = alt+digit_6=goto_tab:6
+#keybind = alt+digit_7=goto_tab:7
+#keybind = alt+digit_8=goto_tab:8
+
+keybind = shift+enter=text:\x1b\r

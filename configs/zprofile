@@ -1,0 +1,13 @@
+typeset -U path
+
+# Static output of `/opt/homebrew/bin/brew shellenv` (saves spawning brew on every login shell).
+# If Homebrew's install location ever changes, regenerate with: /opt/homebrew/bin/brew shellenv
+export HOMEBREW_PREFIX="/opt/homebrew";
+export HOMEBREW_CELLAR="/opt/homebrew/Cellar";
+export HOMEBREW_REPOSITORY="/opt/homebrew";
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}";
+[ -z "${MANPATH-}" ] || { export MANPATH="${MANPATH%"${MANPATH##*[!:]}"}"; export MANPATH=":${MANPATH#"${MANPATH%%[!:]*}"}"; };
+export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}";
+
+# Machine-local login additions (untracked here).
+[[ -r ~/.zprofile.local ]] && source ~/.zprofile.local

@@ -31,7 +31,7 @@ Clone this repository (skip this if you already have a clone):
 git clone https://github.com/rmace001/AGENTS.git "$HOME/src/AGENTS"
 ```
 
-Back up any existing configuration, then link this directory into Neovim's config location. Adjust the source path if you cloned somewhere else:
+Back up any existing configuration, then link this directory into Neovim's config location (or run the repo's `install.sh`, which links this and the other configs; see [../README.md](../README.md)). Adjust the source path if you cloned somewhere else:
 
 ```sh
 mkdir -p "$HOME/.config"

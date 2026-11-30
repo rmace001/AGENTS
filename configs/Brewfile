@@ -4,7 +4,6 @@
 
 # Shell, search, and navigation (zshrc)
 brew "fzf"
-brew "bat"        # fzf file previews
 brew "tree"       # fzf directory previews
 brew "ripgrep"    # also Telescope live grep
 brew "fd"
@@ -17,7 +16,6 @@ brew "pyenv-virtualenv"
 
 # Git
 brew "gh"
-brew "git-lfs"    # gitconfig declares the lfs filter
 
 # Terminal and editor
 brew "tmux"

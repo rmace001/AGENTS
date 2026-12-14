@@ -178,13 +178,13 @@ _prompt_git_info() {
     esac
   done
   [[ $head == '(detached)' ]] && head=${oid[1,7]}
-  _git_info="%F{15}git:(%F{cyan}${head//\%/%%}%F{15})"
+  _git_info="%F{green}git:(%F{cyan}${head//\%/%%}%F{green})"
   [[ -n $dirty ]] && _git_info+=" %F{yellow}✗"
   _git_info+="%f "
 }
 precmd_functions+=(_prompt_git_info)
-# Named ANSI colors follow the terminal theme; no bold-to-bright conversion.
-PROMPT='%(?.%F{cyan}.%F{red})➜ %f %F{magenta}%c%f ${_git_info}'
+# ANSI colors follow the terminal theme; bold emphasizes the current directory.
+PROMPT='%(?.%F{cyan}.%F{red})➜ %f %B%F{magenta}%c%f%b ${_git_info}'
 
 # ─── fzf (key bindings + completion; `fzf --zsh` output cached + compiled) ──
 # Absolute path on purpose: touching $commands here would hash every PATH dir at startup.

@@ -22,7 +22,6 @@ fi
 [[ -r ~/.zsh_secrets ]] && source ~/.zsh_secrets
 
 # ─── environment ────────────────────────────────────────────────────────────
-export LSCOLORS=Gxfxcxdxbxegedabagacad
 export PAGER=${PAGER:-less} LESS=${LESS:--R}
 
 # ─── node: lazy nvm ─────────────────────────────────────────────────────────
@@ -163,7 +162,7 @@ bindkey '^X^E' edit-command-line
 bindkey '^[m' copy-prev-shell-word
 bindkey -M menuselect '^o' accept-and-infer-next-history
 
-# ─── prompt (robbyrussell look, one git call per prompt) ────────────────────
+# ─── prompt (terminal-palette violet/cyan, one git call per prompt) ─────────
 _prompt_git_info() {
   _git_info=
   local line head oid dirty
@@ -179,12 +178,13 @@ _prompt_git_info() {
     esac
   done
   [[ $head == '(detached)' ]] && head=${oid[1,7]}
-  _git_info="%B%F{blue}git:(%F{red}${head//\%/%%}%F{blue})"
+  _git_info="%F{15}git:(%F{cyan}${head//\%/%%}%F{15})"
   [[ -n $dirty ]] && _git_info+=" %F{yellow}✗"
-  _git_info+="%f%b "
+  _git_info+="%f "
 }
 precmd_functions+=(_prompt_git_info)
-PROMPT='%B%(?.%F{green}.%F{red})➜ %f %F{cyan}%c%f%b ${_git_info}'
+# Named ANSI colors follow the terminal theme; no bold-to-bright conversion.
+PROMPT='%(?.%F{cyan}.%F{red})➜ %f %F{magenta}%c%f ${_git_info}'
 
 # ─── fzf (key bindings + completion; `fzf --zsh` output cached + compiled) ──
 # Absolute path on purpose: touching $commands here would hash every PATH dir at startup.
@@ -229,7 +229,6 @@ compdef _dirs d
 alias lsla="ls -la"
 alias gs="git status"
 alias gl='git log --pretty=format:"%C(yellow)%h%Creset - %Cgreen%an%Creset %s %Cblue(%cr)%Creset"'
-alias vff="vim \$(fzf)"
 
 # ─── functions ──────────────────────────────────────────────────────────────
 function gitclean(){

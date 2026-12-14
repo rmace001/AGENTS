@@ -251,3 +251,6 @@ function gitclean(){
 if [ -z "$TMUX" ] && [[ $- == *i* ]] && [[ -x $_brew/bin/tmux || -x /usr/bin/tmux ]]; then
   tmux new-session -A -s main
 fi
+
+# Default editor
+export EDITOR=nvim

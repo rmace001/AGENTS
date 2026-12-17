@@ -41,7 +41,7 @@ return {
   end,
   keys = {
     {
-      "<C-e>",
+      vim.g.harpoon_picker_key or "<C-e>",
       open_harpoon_picker,
       desc = "Harpoon Telescope picker",
     },

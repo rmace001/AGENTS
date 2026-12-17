@@ -1,0 +1,9 @@
+# Never track private shell or machine overlays, even if copied here by mistake.
+.bash_secrets*
+.zsh_secrets*
+.bashrc.local
+.zshrc.local
+.zprofile.local
+.gitconfig.local
+.tmux*.local.conf
+nvim.local.lua

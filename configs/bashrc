@@ -14,17 +14,39 @@ if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
     debian_chroot=$(cat /etc/debian_chroot)
 fi
 
-# set a fancy prompt (non-color, unless we know we "want" color)
-case "${TERM:-}" in
-    xterm-color|*-256color) color_prompt=yes;;
-esac
+# Match the Zsh prompt. Keep branch text in a variable so Bash never
+# interprets characters in a ref as part of the PS1 template.
+_agents_prompt() {
+  local status=$? line oid report
+  _agents_color=36
+  if (( status )); then _agents_color=31; fi
+  _agents_branch=
+  _agents_dirty=
+  if report=$(command git --no-optional-locks status --porcelain=v2 --branch --ignore-submodules=dirty 2>/dev/null); then
+    while IFS= read -r line; do
+      case $line in
+        '# branch.oid '*) oid=${line#\# branch.oid } ;;
+        '# branch.head '*) _agents_branch=${line#\# branch.head } ;;
+        '# '*) ;;
+        *) _agents_dirty=1; break ;;
+      esac
+    done <<< "$report"
+    if [[ $_agents_branch == '(detached)' ]]; then _agents_branch=${oid:0:7}; fi
+  fi
+  return "$status"
+}
 
-if [ "${color_prompt:-}" = yes ]; then
-    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
-else
-    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
-fi
-unset color_prompt
+case ${TERM:-} in
+  xterm*|screen*|tmux*|rxvt*|*-256color)
+    # Preserve existing hooks and avoid duplicates on re-source.
+    if [[ ${PROMPT_COMMAND:-} != _agents_prompt* ]]; then
+      PROMPT_COMMAND="_agents_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+    fi
+    PS1='${debian_chroot:+($debian_chroot)}\[\e[${_agents_color}m\]➜\[\e[0m\]  \[\e[1;35m\]\W\[\e[0m\] '
+    PS1+='${_agents_branch:+\[\e[32m\]git:(\[\e[36m\]${_agents_branch}\[\e[32m\])${_agents_dirty:+ \[\e[33m\]✗}\[\e[0m\] }'
+    ;;
+  *) PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ ' ;;
+esac
 
 # If this is an xterm set the title to user@host:dir
 case "${TERM:-}" in

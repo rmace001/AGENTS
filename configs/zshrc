@@ -247,9 +247,9 @@ function gitclean(){
 [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # Auto-attach to tmux 'main' session if not already inside tmux
-if [ -z "$TMUX" ] && [[ $- == *i* ]] && [[ -x $_brew/bin/tmux || -x /usr/bin/tmux ]]; then
-  tmux new-session -A -s main
-fi
+# if [ -z "$TMUX" ] && [[ $- == *i* ]] && [[ -x $_brew/bin/tmux || -x /usr/bin/tmux ]]; then
+#   tmux new-session -A -s main
+# fi
 
 # Default editor
 export EDITOR=nvim
